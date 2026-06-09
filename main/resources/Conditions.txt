@@ -1,0 +1,42 @@
+Internal Consistency Review
+  "marital_status": "Single",
+  "beneficiary": "Spouse"
+
+  "occupation": "Retired",
+  "income": 250000,
+  "premium_source": "Salary"
+
+Additional Information Required
+    Income: $60,000
+    Coverage Requested: $10M
+    {
+      "coverage_multiple": 166,
+      "expected_range": "10x-20x income",
+      "status": "financial justification required"
+    }
+
+Current Human Activity
+{
+  "age": 72,
+  "requested_term": 30,
+  "recommendation": "possible suitability concern"
+}
+
+Income = $40,000
+Coverage = $15M
+Beneficiary = Unrelated person
+{
+  "fraud_score": 82,
+  "reason": [
+    "income mismatch",
+    "beneficiary anomaly"
+  ]
+}
+
+Data Reconciliation Across Documents
+{
+  "application_dob": "1975-04-12",
+  "eft_dob": "1976-04-12",
+  "issue": "DOB mismatch"
+}
+

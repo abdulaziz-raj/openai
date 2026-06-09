@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Individual Life Insurance Application - Part 1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "formTitle": {
+      "type": "string",
+      "description": "The form title or heading as shown on the PDF (e.g. 'Application for Individual Life Insurance – Part 1: Sample')"
+    },
+    "part": {
+      "type": "string",
+      "description": "Part identifier of the form (e.g. 'Part 1')"
+    },
+    "insuredInformation": {
+      "type": "object",
+      "description": "Container for insured personal and coverage information",
+      "additionalProperties": false,
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "description": "Insured's first name"
+        },
+        "middleName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Insured's middle name (may be empty)"
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Insured's last name"
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "format": "date",
+          "description": "Insured's date of birth (ISO 8601 date recommended)"
+        },
+        "maritalStatus": {
+          "type": "string",
+          "description": "Marital status of the insured (e.g. Single, Married, Divorced, Widowed)"
+        },
+        "beneficiary": {
+          "type": "object",
+          "description": "Beneficiary details",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Name of the beneficiary"
+            },
+            "relation": {
+              "type": "string",
+              "description": "Relationship of the beneficiary to the insured"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "occupation": {
+          "type": "string",
+          "description": "Insured's occupation"
+        },
+        "income": {
+          "type": "object",
+          "description": "Insured's income information",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Income amount (numeric). Currency indicated in 'currency'."
+            },
+            "currency": {
+              "type": "string",
+              "description": "Currency code for income (e.g. USD, EUR)"
+            }
+          }
+        },
+        "premium": {
+          "type": "object",
+          "description": "Premium and coverage related fields",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "description": "Premium source (how premium will be paid or source of funds)"
+            },
+            "totalCoverage": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Total coverage amount requested"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "Currency code for coverage amount"
+                }
+              }
+            },
+            "term": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "Policy term (number of years) or text description of term"
+            }
+          }
+        }
+      },
+      "required": [
+        "firstName",
+        "lastName",
+        "dateOfBirth"
+      ]
+    }
+  }
+}
