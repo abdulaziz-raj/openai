@@ -13,7 +13,10 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // Disable CSRF for API testing
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/termlife_api").permitAll() // Allow everyone to use your AI endpoint
+                        // Permit the API surfaces the controllers expose. "/termlife_api"
+                        // alone did NOT match sub-paths like "/termlife_api/eapp", so every
+                        // request was rejected (403). The "/**" suffixes fix that.
+                        .requestMatchers("/termlife_api/**", "/api/**").permitAll()
                         .anyRequest().authenticated()
                 );
         return http.build();

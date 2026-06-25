@@ -1,0 +1,9 @@
+# Secrets — never commit
+.env
+
+# Maven build output
+target/
+
+# IDE
+*.iml
+.idea/
